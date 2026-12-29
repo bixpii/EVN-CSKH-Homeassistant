@@ -62,55 +62,55 @@
     },
     "sensor": {
       "monthly_energy": {
-        "name": "Điện năng tháng gần nhất {measurement_point}"
+        "name": "Điện năng tháng này"
       },
       "prev_month_energy": {
-        "name": "Điện năng tháng trước {measurement_point}"
+        "name": "Điện năng tháng trước"
       },
       "average_12m_energy": {
-        "name": "Điện năng trung bình 12 tháng {measurement_point}"
+        "name": "Trung bình 12 tháng"
       },
       "month_over_month": {
-        "name": "Thay đổi so với tháng trước {measurement_point}"
+        "name": "So với tháng trước"
       },
       "daily_energy": {
-        "name": "Điện năng khoảng gần nhất {measurement_point}"
+        "name": "Điện năng ngày"
       },
       "meter_reading": {
-        "name": "Chỉ số công tơ gần nhất {measurement_point}"
+        "name": "Chỉ số công tơ"
       },
       "meter_multiplier": {
-        "name": "Hệ số nhân công tơ {measurement_point}"
+        "name": "Hệ số nhân"
       },
       "meter_read_date": {
-        "name": "Ngày đọc chỉ số công tơ {measurement_point}"
+        "name": "Ngày ghi chỉ số"
       },
       "outstanding_amount": {
         "name": "Tiền còn nợ"
       },
       "outstanding_count": {
-        "name": "Số hóa đơn chưa thanh toán"
+        "name": "Hóa đơn chưa trả"
       },
       "latest_invoice_amount": {
-        "name": "Số tiền hóa đơn gần nhất"
+        "name": "Tiền hóa đơn gần nhất"
       },
       "latest_invoice_status": {
-        "name": "Trạng thái hóa đơn gần nhất"
+        "name": "Trạng thái hóa đơn"
       },
       "estimated_month_cost": {
-        "name": "Tiền điện tháng này (ước tính đến hôm qua)"
+        "name": "Tiền điện tạm tính"
       },
       "paid_invoice_count": {
-        "name": "Số hóa đơn đã thanh toán"
+        "name": "Hóa đơn đã trả"
       },
       "next_outage": {
-        "name": "Lịch ngừng cấp điện tiếp theo"
+        "name": "Bắt đầu cắt điện"
       },
       "next_outage_end": {
-        "name": "Giờ cấp điện lại (dự kiến)"
+        "name": "Dự kiến có điện"
       },
       "next_outage_duration": {
-        "name": "Thời gian cắt điện (giờ)"
+        "name": "Thời gian cắt điện"
       },
       "next_outage_area": {
         "name": "Khu vực cắt điện"
@@ -122,13 +122,13 @@
         "name": "Số lịch cắt điện"
       },
       "fetched_at": {
-        "name": "Lần cập nhật thành công gần nhất"
+        "name": "Cập nhật gần nhất"
       },
       "current_provisional_index": {
         "name": "Chỉ số tạm chốt"
       },
       "previous_cycle_final_index": {
-        "name": "Chỉ số cuối kỳ trước"
+        "name": "Chỉ số kỳ trước"
       },
       "consumption_today": {
         "name": "Tiêu thụ hôm nay"
@@ -140,42 +140,42 @@
         "name": "Tiêu thụ hôm kia"
       },
       "current_period_detail": {
-        "name": "Chi tiết kỳ này"
+        "name": "Kỳ hóa đơn hiện tại"
       },
       "invoice_year": {
         "name": "Hóa đơn năm nay"
       },
       "invoice_this_period": {
-        "name": "Kỳ này"
+        "name": "Tiền điện kỳ này"
       },
       "invoice_prev_period": {
-        "name": "Kỳ trước"
+        "name": "Tiền điện kỳ trước"
       },
       "invoice_prev_prev_period": {
-        "name": "Kỳ trước nữa"
+        "name": "Tiền điện kỳ trước nữa"
       },
       "consumption_this_period": {
-        "name": "Tiêu thụ kỳ này"
+        "name": "Sản lượng kỳ này"
       },
       "consumption_prev_period": {
-        "name": "Tiêu thụ kỳ trước"
+        "name": "Sản lượng kỳ trước"
       },
       "consumption_prev_prev_period": {
-        "name": "Tiêu thụ kỳ trước nữa"
+        "name": "Sản lượng kỳ trước nữa"
       },
       "next_update": {
-        "name": "Cập nhật lúc"
+        "name": "Cập nhật tiếp theo"
       }
     },
     "binary_sensor": {
       "outage_scheduled": {
-        "name": "Lịch cắt điện"
+        "name": "Có lịch cắt điện"
       },
       "outage_soon": {
-        "name": "Sắp cắt điện (≤24 giờ)"
+        "name": "Sắp cắt điện (≤24h)"
       },
       "outage_active": {
-        "name": "Đang trong khung giờ cắt điện"
+        "name": "Đang cắt điện"
       },
       "outage_postponed": {
         "name": "Hoãn cắt điện"
