@@ -82,13 +82,6 @@ POINT_SENSORS = (
         icon="mdi:flash",
     ),
     SensorEntityDescription(
-        key="average_12m_energy",
-        translation_key="average_12m_energy",
-        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
-        state_class=SensorStateClass.MEASUREMENT,
-        icon="mdi:flash",
-    ),
-    SensorEntityDescription(
         key="month_over_month",
         translation_key="month_over_month",
         native_unit_of_measurement=PERCENTAGE,
@@ -184,12 +177,6 @@ CUSTOMER_SENSORS = (
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement="VND",
         icon="mdi:cash-clock",
-    ),
-    SensorEntityDescription(
-        key="paid_invoice_count",
-        translation_key="paid_invoice_count",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        icon="mdi:file-document-check",
     ),
     SensorEntityDescription(
         key="next_outage",
@@ -595,8 +582,6 @@ class EvnSensor(CoordinatorEntity[EvnCoordinator], SensorEntity):
             case "monthly_energy" | "prev_month_energy" | "daily_energy":
                 usage = self._usage(snapshot)
                 return usage.value if usage is not None else None
-            case "average_12m_energy":
-                return trailing_average(self._monthly(snapshot), 12)
             case "month_over_month":
                 change = month_over_month(self._monthly(snapshot))
                 if change is None:
@@ -630,8 +615,6 @@ class EvnSensor(CoordinatorEntity[EvnCoordinator], SensorEntity):
                     snapshot, self.coordinator.entry.options.get(CONF_TARIFF)
                 )
                 return round(estimate.amount) if estimate is not None else None
-            case "paid_invoice_count":
-                return len(snapshot.paid_invoices)
             case "next_outage":
                 outage = next_outage(snapshot.outages)
                 return outage.start if outage is not None else None
