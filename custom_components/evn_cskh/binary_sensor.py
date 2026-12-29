@@ -105,19 +105,6 @@ class EvnBinarySensor(CoordinatorEntity[EvnCoordinator], BinarySensorEntity):
         if snapshot is None:
             return None
         key = self.entity_description.key
-        if key == "outage_postponed":
-            items = postponed_outages(snapshot.outages)
-            attributes["postponed_count"] = len(items)
-            if items:
-                first = items[0]
-                attributes["start"] = first.start.isoformat()
-                if first.end is not None:
-                    attributes["end"] = first.end.isoformat()
-                if first.area:
-                    attributes["area"] = first.area
-                if first.reason:
-                    attributes["reason"] = first.reason
-            return attributes
         if key == "outage_soon":
             return upcoming_outage(snapshot.outages, _now(), 24) is not None
         if key == "outage_active":
@@ -135,6 +122,19 @@ class EvnBinarySensor(CoordinatorEntity[EvnCoordinator], BinarySensorEntity):
             "last_update": snapshot.fetched_at.isoformat(),
         }
         key = self.entity_description.key
+        if key == "outage_postponed":
+            items = postponed_outages(snapshot.outages)
+            attributes["postponed_count"] = len(items)
+            if items:
+                first = items[0]
+                attributes["start"] = first.start.isoformat()
+                if first.end is not None:
+                    attributes["end"] = first.end.isoformat()
+                if first.area:
+                    attributes["area"] = first.area
+                if first.reason:
+                    attributes["reason"] = first.reason
+            return attributes
         if key == "outage_soon":
             outage = upcoming_outage(snapshot.outages, _now(), 24)
             if outage is not None:
