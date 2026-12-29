@@ -5,7 +5,9 @@ import base64
 import binascii
 import json
 import logging
+import os
 import re
+from pathlib import Path
 from collections.abc import Callable, Mapping
 from contextlib import suppress
 from copy import deepcopy
@@ -444,6 +446,13 @@ class EvnClient:
             options["json"] = body
         else:
             options["skip_auto_headers"] = {"Content-Type"}
+        proxy = os.environ.get("EVN_CSKH_PROXY")
+        if not proxy:
+            proxy_file = Path("/config/.evn_proxy")
+            if proxy_file.is_file():
+                proxy = proxy_file.read_text(encoding="utf-8").strip() or None
+        if proxy:
+            options["proxy"] = proxy
         try:
             async with asyncio.timeout(_REQUEST_TIMEOUT):
                 async with self._session.request(
