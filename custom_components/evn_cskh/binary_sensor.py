@@ -16,7 +16,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .api import Customer, Snapshot
 from .const import PLATFORMS, customer_device_info, scope_id
 from .coordinator import EvnConfigEntry, EvnCoordinator, customer_key
-from .models import current_outage, next_outage, upcoming_outage
+from .models import current_outage, next_outage, postponed_outages, upcoming_outage
 
 PARALLEL_UPDATES = 0
 _LOCAL_TIMEZONE = ZoneInfo("Asia/Ho_Chi_Minh")
@@ -37,6 +37,11 @@ BINARY_SENSORS = (
         key="outage_active",
         translation_key="outage_active",
         icon="mdi:power-plug-off",
+    ),
+    BinarySensorEntityDescription(
+        key="outage_postponed",
+        translation_key="outage_postponed",
+        icon="mdi:calendar-remove-outline",
     ),
 )
 
@@ -100,10 +105,25 @@ class EvnBinarySensor(CoordinatorEntity[EvnCoordinator], BinarySensorEntity):
         if snapshot is None:
             return None
         key = self.entity_description.key
+        if key == "outage_postponed":
+            items = postponed_outages(snapshot.outages)
+            attributes["postponed_count"] = len(items)
+            if items:
+                first = items[0]
+                attributes["start"] = first.start.isoformat()
+                if first.end is not None:
+                    attributes["end"] = first.end.isoformat()
+                if first.area:
+                    attributes["area"] = first.area
+                if first.reason:
+                    attributes["reason"] = first.reason
+            return attributes
         if key == "outage_soon":
             return upcoming_outage(snapshot.outages, _now(), 24) is not None
         if key == "outage_active":
             return current_outage(snapshot.outages, _now()) is not None
+        if key == "outage_postponed":
+            return len(postponed_outages(snapshot.outages)) > 0
         return bool(next_outage(snapshot.outages))
 
     @property

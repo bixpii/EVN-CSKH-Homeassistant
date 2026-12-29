@@ -409,7 +409,7 @@ def next_outage(
         now = now.astimezone(_LOCAL_TIMEZONE)
     nearest = None
     for record in records:
-        if not isinstance(record, dict) or is_outage_postponed(record):
+        if not isinstance(record, dict):
             continue
         start = _outage_time(record.get("TGIAN_BDAU"))
         if start is None or start < now:
@@ -462,7 +462,7 @@ def current_outage(records: Any, now: datetime) -> Outage | None:
         return None
     active: Outage | None = None
     for record in records:
-        if not isinstance(record, dict) or is_outage_postponed(record):
+        if not isinstance(record, dict):
             continue
         start = _outage_time(record.get("TGIAN_BDAU"))
         if start is None or start > moment:
@@ -1408,3 +1408,28 @@ def month_cost_estimate(
         projected_energy=projected_energy,
         projected_amount=projected_amount,
     )
+
+
+def postponed_outages(records: Any) -> list[Outage]:
+    if not isinstance(records, list):
+        return []
+    result: list[Outage] = []
+    for record in records:
+        if not isinstance(record, dict) or not is_outage_postponed(record):
+            continue
+        start = _outage_time(record.get("TGIAN_BDAU"))
+        if start is None:
+            continue
+        end = _outage_time(record.get("TGIAN_KTHUC"))
+        if end is not None and end < start:
+            end = None
+        result.append(
+            Outage(
+                start,
+                end,
+                _attribute(record.get("KHUVUCMATDIEN")),
+                _attribute(record.get("LY_DO")),
+            )
+        )
+    result.sort(key=lambda o: o.start)
+    return result

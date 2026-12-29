@@ -176,6 +176,9 @@
       },
       "outage_active": {
         "name": "Within scheduled outage window"
+      },
+      "outage_postponed": {
+        "name": "Outage postponed"
       }
     }
   },

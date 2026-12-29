@@ -176,6 +176,9 @@
       },
       "outage_active": {
         "name": "Đang trong khung giờ cắt điện"
+      },
+      "outage_postponed": {
+        "name": "Hoãn cắt điện"
       }
     }
   },

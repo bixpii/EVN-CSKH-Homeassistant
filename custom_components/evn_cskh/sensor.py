@@ -648,7 +648,11 @@ class EvnSensor(CoordinatorEntity[EvnCoordinator], SensorEntity):
                 outage = next_outage(snapshot.outages)
                 return (outage.reason or None) if outage is not None else None
             case "outage_count":
-                return active_outage_count(snapshot.outages)
+                return (
+                    len(snapshot.outages)
+                    if isinstance(snapshot.outages, list)
+                    else None
+                )
             case "fetched_at":
                 return snapshot.fetched_at
             case "current_provisional_index":
