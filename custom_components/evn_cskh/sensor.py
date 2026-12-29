@@ -73,6 +73,7 @@ POINT_SENSORS = (
         device_class=SensorDeviceClass.ENERGY,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         icon="mdi:flash",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="prev_month_energy",
@@ -80,6 +81,7 @@ POINT_SENSORS = (
         device_class=SensorDeviceClass.ENERGY,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         icon="mdi:flash",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="month_over_month",
@@ -87,6 +89,7 @@ POINT_SENSORS = (
         native_unit_of_measurement=PERCENTAGE,
         state_class=SensorStateClass.MEASUREMENT,
         icon="mdi:chart-line",
+            suggested_display_precision=1,
     ),
     SensorEntityDescription(
         key="daily_energy",
@@ -94,17 +97,20 @@ POINT_SENSORS = (
         device_class=SensorDeviceClass.ENERGY,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         icon="mdi:flash-outline",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="meter_reading",
         translation_key="meter_reading",
         icon="mdi:gauge",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="meter_multiplier",
         translation_key="meter_multiplier",
         entity_category=EntityCategory.DIAGNOSTIC,
         icon="mdi:multiplication",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="meter_read_date",
@@ -117,11 +123,13 @@ POINT_SENSORS = (
         translation_key="current_provisional_index",
         state_class=SensorStateClass.MEASUREMENT,
         icon="mdi:counter",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="previous_cycle_final_index",
         translation_key="previous_cycle_final_index",
         icon="mdi:counter",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="consumption_today",
@@ -129,6 +137,7 @@ POINT_SENSORS = (
         device_class=SensorDeviceClass.ENERGY,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         icon="mdi:flash",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="consumption_yesterday",
@@ -136,6 +145,7 @@ POINT_SENSORS = (
         device_class=SensorDeviceClass.ENERGY,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         icon="mdi:flash",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="consumption_two_days_ago",
@@ -143,6 +153,7 @@ POINT_SENSORS = (
         device_class=SensorDeviceClass.ENERGY,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         icon="mdi:flash",
+            suggested_display_precision=0,
     ),
 )
 
@@ -153,6 +164,7 @@ CUSTOMER_SENSORS = (
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement="VND",
         icon="mdi:cash",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="outstanding_count",
@@ -165,6 +177,7 @@ CUSTOMER_SENSORS = (
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement="VND",
         icon="mdi:receipt-text",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="latest_invoice_status",
@@ -177,6 +190,7 @@ CUSTOMER_SENSORS = (
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement="VND",
         icon="mdi:cash-clock",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="next_outage",
@@ -196,6 +210,7 @@ CUSTOMER_SENSORS = (
         device_class=SensorDeviceClass.DURATION,
         native_unit_of_measurement="h",
         icon="mdi:timer-outline",
+            suggested_display_precision=1,
     ),
     SensorEntityDescription(
         key="next_outage_area",
@@ -236,6 +251,7 @@ CUSTOMER_SENSORS = (
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement="VND",
         icon="mdi:cash-multiple",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="invoice_prev_period",
@@ -243,6 +259,7 @@ CUSTOMER_SENSORS = (
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement="VND",
         icon="mdi:cash-multiple",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="invoice_prev_prev_period",
@@ -250,6 +267,7 @@ CUSTOMER_SENSORS = (
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement="VND",
         icon="mdi:cash-multiple",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="consumption_this_period",
@@ -257,6 +275,7 @@ CUSTOMER_SENSORS = (
         device_class=SensorDeviceClass.ENERGY,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         icon="mdi:chart-bar",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="consumption_prev_period",
@@ -264,6 +283,7 @@ CUSTOMER_SENSORS = (
         device_class=SensorDeviceClass.ENERGY,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         icon="mdi:chart-bar",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="consumption_prev_prev_period",
@@ -271,6 +291,7 @@ CUSTOMER_SENSORS = (
         device_class=SensorDeviceClass.ENERGY,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         icon="mdi:chart-bar",
+            suggested_display_precision=0,
     ),
     SensorEntityDescription(
         key="next_update",
@@ -467,6 +488,12 @@ def _customer_current_month_energy(
     if official is not None and official != 0:
         return None
     return _customer_daily_month_energy(snapshot, period)
+
+
+def _clean_number(value: StateType) -> StateType:
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    return value
 
 
 def _month_cost_estimate(
