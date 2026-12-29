@@ -62,28 +62,28 @@
     },
     "sensor": {
       "monthly_energy": {
-        "name": "Latest monthly energy {measurement_point}"
+        "name": "Latest monthly energy"
       },
       "prev_month_energy": {
-        "name": "Previous month energy {measurement_point}"
+        "name": "Previous month energy"
       },
       "average_12m_energy": {
-        "name": "Average monthly energy over 12 months {measurement_point}"
+        "name": "Average monthly energy over 12 months"
       },
       "month_over_month": {
-        "name": "Month-over-month change {measurement_point}"
+        "name": "Month-over-month change"
       },
       "daily_energy": {
-        "name": "Latest interval energy {measurement_point}"
+        "name": "Latest interval energy"
       },
       "meter_reading": {
-        "name": "Latest meter index {measurement_point}"
+        "name": "Latest meter index"
       },
       "meter_multiplier": {
-        "name": "Meter multiplier {measurement_point}"
+        "name": "Meter multiplier"
       },
       "meter_read_date": {
-        "name": "Meter read date {measurement_point}"
+        "name": "Meter read date"
       },
       "outstanding_amount": {
         "name": "Outstanding amount"
