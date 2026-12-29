@@ -534,7 +534,7 @@ class EvnSensor(CoordinatorEntity[EvnCoordinator], SensorEntity):
             customer.code,
         )
         self._attr_unique_id = scope_id(*scope, point, description.key)
-        self._attr_device_info = customer_device_info(scope)
+        self._attr_device_info = customer_device_info(scope, customer_code=customer.code, customer_name=customer.name)
         if point is not None:
             self._attr_translation_placeholders = {"measurement_point": point[:256]}
 

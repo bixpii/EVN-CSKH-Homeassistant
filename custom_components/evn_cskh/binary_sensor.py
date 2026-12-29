@@ -82,7 +82,7 @@ class EvnBinarySensor(CoordinatorEntity[EvnCoordinator], BinarySensorEntity):
             customer.code,
         )
         self._attr_unique_id = scope_id(*scope, None, description.key)
-        self._attr_device_info = customer_device_info(scope)
+        self._attr_device_info = customer_device_info(scope, customer_code=customer.code, customer_name=customer.name)
 
     @property
     def _snapshot(self) -> Snapshot | None:

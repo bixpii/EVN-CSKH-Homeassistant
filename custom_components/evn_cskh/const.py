@@ -34,11 +34,22 @@ def scope_id(*scope: str | None) -> str:
     ).hexdigest()
 
 
-def customer_device_info(scope: tuple[str | None, ...]) -> DeviceInfo:
+def customer_device_info(
+    scope: tuple[str | None, ...],
+    *,
+    customer_code: str = "",
+    customer_name: str = "",
+) -> DeviceInfo:
     device_id = scope_id(*scope)
+    if customer_name and customer_code:
+        display_name = f"{customer_name} ({customer_code})"
+    elif customer_code:
+        display_name = f"{NAME} {customer_code}"
+    else:
+        display_name = f"{NAME} {device_id[:8]}"
     return DeviceInfo(
         identifiers={(DOMAIN, device_id)},
-        name=f"{NAME} {device_id[:8]}",
+        name=display_name,
         manufacturer="EVN",
         model="Customer account",
         entry_type=DeviceEntryType.SERVICE,

@@ -47,7 +47,7 @@ class EvnButton(CoordinatorEntity[EvnCoordinator], ButtonEntity):
             customer.code,
         )
         self._attr_unique_id = scope_id(*scope, None, TRANSLATION_KEY)
-        self._attr_device_info = customer_device_info(scope)
+        self._attr_device_info = customer_device_info(scope, customer_code=customer.code, customer_name=customer.name)
 
     async def async_press(self) -> None:
         await self.coordinator.async_request_refresh()

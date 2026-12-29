@@ -23,6 +23,11 @@ _LOGGER = logging.getLogger(__name__)
 
 CENTRAL_BASE = "https://cskh.evn.com.vn/cskh/v1"
 
+_PROXY_FILE = Path("/config/.evn_proxy")
+_EVN_PROXY = os.environ.get("EVN_CSKH_PROXY") or (
+    _PROXY_FILE.read_text(encoding="utf-8").strip() if _PROXY_FILE.is_file() else ""
+) or None
+
 _REGION_HOSTS = {
     "PA": "apicskhevn.npc.com.vn",
     "PB": "api.cskh.evnspc.vn",
@@ -446,13 +451,8 @@ class EvnClient:
             options["json"] = body
         else:
             options["skip_auto_headers"] = {"Content-Type"}
-        proxy = os.environ.get("EVN_CSKH_PROXY")
-        if not proxy:
-            proxy_file = Path("/config/.evn_proxy")
-            if proxy_file.is_file():
-                proxy = proxy_file.read_text(encoding="utf-8").strip() or None
-        if proxy:
-            options["proxy"] = proxy
+        if _EVN_PROXY:
+            options["proxy"] = _EVN_PROXY
         try:
             async with asyncio.timeout(_REQUEST_TIMEOUT):
                 async with self._session.request(
