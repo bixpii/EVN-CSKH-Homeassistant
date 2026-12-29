@@ -51,7 +51,7 @@ def customer_device_info(
         identifiers={(DOMAIN, device_id)},
         name=display_name,
         manufacturer="EVN",
-        model="Customer account",
+        model="Mã khách hàng",
         entry_type=DeviceEntryType.SERVICE,
     )
 

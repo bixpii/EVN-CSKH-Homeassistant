@@ -364,14 +364,32 @@ def _outage_time(value: Any) -> datetime | None:
     if not isinstance(value, str):
         return None
     value = value.strip()
-    if not re.fullmatch(rf"{_DATE_PATTERN} [0-9]{{2}}:[0-9]{{2}}", value):
+    if not re.fullmatch(rf"{_DATE_PATTERN} [0-9]{{2}}:[0-9]{{2}}(?::[0-9]{{2}})?", value):
         return None
+    fmt = "%d/%m/%Y %H:%M:%S" if len(value) == 19 else "%d/%m/%Y %H:%M"
     try:
-        return datetime.strptime(value, "%d/%m/%Y %H:%M").replace(
-            tzinfo=_LOCAL_TIMEZONE
-        )
+        return datetime.strptime(value, fmt).replace(tzinfo=_LOCAL_TIMEZONE)
     except ValueError:
         return None
+
+
+def is_outage_postponed(record: Any) -> bool:
+    if not isinstance(record, dict):
+        return False
+    val = record.get("TTHAI_HOAN")
+    if val is True:
+        return True
+    if isinstance(val, (int, float)) and not isinstance(val, bool) and val == 1:
+        return True
+    if isinstance(val, str):
+        return val.strip().lower() in ("1", "true", "y", "yes", "hoan", "hoãn", "da hoan", "đã hoãn")
+    return False
+
+
+def active_outage_count(records: Any) -> int | None:
+    if not isinstance(records, list):
+        return None
+    return sum(1 for r in records if isinstance(r, dict) and not is_outage_postponed(r))
 
 
 def _attribute(value: Any) -> str:
@@ -391,7 +409,7 @@ def next_outage(
         now = now.astimezone(_LOCAL_TIMEZONE)
     nearest = None
     for record in records:
-        if not isinstance(record, dict):
+        if not isinstance(record, dict) or is_outage_postponed(record):
             continue
         start = _outage_time(record.get("TGIAN_BDAU"))
         if start is None or start < now:
@@ -444,7 +462,7 @@ def current_outage(records: Any, now: datetime) -> Outage | None:
         return None
     active: Outage | None = None
     for record in records:
-        if not isinstance(record, dict):
+        if not isinstance(record, dict) or is_outage_postponed(record):
             continue
         start = _outage_time(record.get("TGIAN_BDAU"))
         if start is None or start > moment:
